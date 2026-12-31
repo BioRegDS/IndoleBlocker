@@ -1,0 +1,101 @@
+pair,group,pubchem_cid,pubchem_title,mean_rank,mean,min,audit_grade,target_matched,calculated_only_ABC,sources,kind
+1,Top 50,7302,Gamma-Butyrolactone,35.0,4.247740763757963,3.759343148436894,E,False,False,,not identified
+1,Matched 50,18522,Dihydro-2-methyl-3(2H)-furanone,1250.0,3.914870367681144,3.489882597847086,E,False,False,,not identified
+2,Top 50,7984,Hexadecanolide,32.0,4.247786686537492,3.759725706443063,C,False,True,CA2959434C,calculated
+2,Matched 50,8906,Lauryl Methacrylate,1641.0,3.872299363581448,3.5898093617364752,E,False,False,,not identified
+3,Top 50,12777,Delta-Octalactone,29.0,4.248075007999336,3.758615208766556,E,False,False,US8333957B2,mention
+3,Matched 50,162239,Propyl 2-methylbutanoate,1871.0,3.866348141104522,3.5764716859042465,E,False,False,,not identified
+4,Top 50,12783,1-Oxaspiro[4.5]decan-2-one,18.0,4.255255525644124,3.7756386149563768,C,False,True,CA2959434C,calculated
+4,Matched 50,94349,Menthalactone,1508.0,3.8854378733523887,3.501881558856865,E,False,False,US8333957B2,mention
+5,Top 50,12810,delta-Decalactone,25.0,4.249627098808913,3.7607793047833367,C,False,True,CA2959434C | US8333957B2,calculated
+5,Matched 50,97707,"2(3H)-Furanone, dihydro-4-methyl-5-pentyl-",1545.0,3.881006058653135,3.486319275743769,E,False,False,,not identified
+6,Top 50,18698,Delta-Nonalactone,25.0,4.249627098808913,3.7607793047833367,E,False,False,,not identified
+6,Matched 50,62900,5-Butyl-4-methyldihydro-2(3H)-furanone,1545.0,3.881006058653135,3.486319275743769,A,True,False,10.1016/j.cub.2020.04.086 | 10.1111/j.1460-9568.2011.07976.x,Pfister inhibition
+7,Top 50,18826,11-Oxahexadecanolide,32.0,4.247786686537492,3.759725706443063,C,False,True,CA2959434C,calculated
+7,Matched 50,216442,Methyl 2-[(3-phenyl-2-propen-1-ylidene)amino]benzoate,1313.0,3.9035484812649095,3.640653599314553,E,False,False,,not identified
+8,Top 50,23173,"1,6-Dioxacycloheptadecan-7-one",32.0,4.247786686537492,3.759725706443063,C,False,True,CA2959434C,calculated
+8,Matched 50,107519,"Phenol, 2-methoxy-4-(1-propen-1-yl)-, 1-benzoate",1344.0,3.897323730550647,3.613364640523765,E,False,False,,not identified
+9,Top 50,27209,"Dihydroactinidiolide, (+-)-",20.0,4.250306797388596,3.745132933961037,D,False,False,10.1186/s12915-022-01369-1,article
+9,Matched 50,119800,"2-Cyclohexene-1-carboxylic acid, 2,6,6-trimethyl-, methyl ester",2122.0,3.827654453293997,3.6076413107638303,C,False,True,CA2959434C,calculated
+10,Top 50,36822,"5,6,7,8-Tetrahydroquinoxaline",15.0,4.2637141208425104,3.753655946876533,D,False,False,10.1002/cne.21093 | EP3004157B1,negative
+10,Matched 50,14286,2-Acetylpyridine,1501.0,3.8860867257045695,3.5937215230756827,C,False,False,US11504443B2,disclosure
+11,Top 50,61204,delta-UNDECALACTONE,25.0,4.249627098808913,3.7607793047833367,C,False,True,CA2959434C | US8333957B2,calculated
+11,Matched 50,106756,3-Methyl-gamma-decalactone,1545.0,3.881006058653135,3.486319275743769,C,False,True,CA2959434C,calculated
+12,Top 50,62490,2-(3-Phenylpropyl)tetrahydrofuran,41.0,4.237114715413312,3.774205080012999,C,False,False,US11504443B2,disclosure
+12,Matched 50,3024003,tetrahydro-4-methyl-2-phenyl-2H-pyran,1309.0,3.903820603652689,3.5498792488723896,C,False,False,US20230404887A1 | CA2959434C,isomer disclosure
+13,Top 50,70354,Oxacyclotridecan-2-one,32.0,4.247786686537492,3.759725706443063,E,False,False,,not identified
+13,Matched 50,39801,9-Decenyl acetate,1592.5,3.876219043445824,3.5962792575984883,E,False,False,,not identified
+14,Top 50,74408,10-Oxahexadecanolide,32.0,4.247786686537492,3.759725706443063,C,False,True,CA2959434C,calculated
+14,Matched 50,11277198,"Cyclopropanecarboxylic acid, 2-methyl-2-((1,2,4-trimethyl-2-penten-1-yl)oxy)propyl ester",2445.0,3.6190662288271738,3.253165376317517,E,False,False,,not identified
+15,Top 50,86209,Florhydral,2.0,4.300860353519028,3.823309115293736,A,False,False,US9526680B2 | JP2016187557A | 10.1093/chemse/bjad047 | CA2959434C,patent experiment
+15,Matched 50,35785,Nerone,2081.0,3.833996352491009,3.591092747602944,E,False,False,,not identified
+16,Top 50,93639,"5H-3,5a-Epoxynaphth[2,1-c]oxepin, dodecahydro-3,8,8,11a-tetramethyl-",6.0,4.277667505516325,3.772243196526434,C,False,True,CA2959434C | US11197809B2 | 10.1016/j.cub.2020.04.086,calculated
+16,Matched 50,3034278,"1,3-Dioxolane, 2,4-dimethyl-2-(5,6,7,8-tetrahydro-5,5,8,8-tetramethyl-2-naphthalenyl)-",1434.0,3.8882043293597888,3.5226139259968416,C,False,True,CA2959434C,calculated
+17,Top 50,93947,"Tricyclo(6.3.1.02,5)dodecan-1-ol, 4,4,8-trimethyl-, 1-formate",48.0,4.2226237231290495,3.685404936319031,E,False,False,,not identified
+17,Matched 50,162002,Cedrol formate,1358.0,3.89498394793293,3.506145078109576,C,False,True,CA2959434C | US11197809B2,calculated
+18,Top 50,94396,Oxacycloheptadec-10-ene-2-one,10.0,4.27068689441131,3.7725861600736574,C,False,False,US20230404887A1 | CA2959434C,isomer disclosure
+18,Matched 50,5365992,Geranyl hexanoate,1684.5,3.870451114964227,3.580795520770605,E,False,False,,not identified
+19,Top 50,103487,"4,4a,6,7,8,8a-hexahydro-1,4-methanonaphthalen-5(1H)-one",42.0,4.236572756052945,3.679261026926559,E,False,False,,not identified
+19,Matched 50,6427105,Pinocamphone,2002.0,3.8450448645899287,3.4464863069942617,D,False,False,10.1007/s00359-003-0391-5,article
+20,Top 50,107166,Cetalox,4.5,4.281330025898761,3.771600757063026,C,False,True,CA2959434C | US11197809B2 | 10.1016/j.cub.2020.04.086,calculated
+20,Matched 50,57357974,"2,6,6,7,8,8-Hexamethyldecahydro-2H-indeno[4,5-b]furan",2260.0,3.809573016513266,3.3614853630193084,C,False,True,CA2959434C,calculated
+21,Top 50,109415,"Spiro(furan-2(3H),5'-(4,7)methano(5H)indene), decahydro-",43.0,4.236443761532309,3.796795053406663,C,False,True,CA2959434C | US11197809B2,calculated
+21,Matched 50,94522,Rhubofix,1417.5,3.889598018041924,3.586864812056871,C,False,True,CA2959434C | US11197809B2,calculated
+22,Top 50,110664,Cycloionone,47.0,4.225751906800783,3.7657734554355855,E,False,False,,not identified
+22,Matched 50,61953,Theaspirane,1938.0,3.859222647348519,3.5532451358477206,C,False,False,US11504443B2 | CA2959434C | US8333957B2,disclosure
+23,Top 50,110976,5-Hexadecanolide,25.0,4.249627098808913,3.7607793047833367,E,False,False,,not identified
+23,Matched 50,31283,Ethyl Myristate,2226.5,3.813309908348379,3.5558051174732923,C,False,True,CA2959434C,calculated
+24,Top 50,118178,Tetrahydro-6-(2-pentenyl)-2H-pyran-2-one,21.5,4.250181071440433,3.762494224023885,E,False,False,,not identified
+24,Matched 50,44152604,(3Z)-Hex-3-en-1-yl cyclopropanecarboxylate,1994.0,3.8454484425622346,3.546261446224993,C,False,True,CA2959434C,calculated
+25,Top 50,163617,"6-Ethylideneoctahydro-5,8-methano-2H-benzo-1-pyran",39.5,4.238785259557569,3.782746322498157,C,False,True,CA2959434C,calculated
+25,Matched 50,15640305,"2H-Pyran, tetrahydro-4-methyl-2-phenyl-, (2R,4S)-rel-",1309.0,3.903820603652689,3.5498792488723896,E,False,False,,not identified
+26,Top 50,219357,3-Methylenecyclohexene,14.0,4.267496249793761,3.7855610730493736,E,False,False,,not identified
+26,Matched 50,10129,Pinane,1583.0,3.877147543771621,3.461390475285912,E,False,False,,not identified
+27,Top 50,236674,"6,10-Dioxaspiro[4.5]decane, 8,8-dimethyl-7-(1-methylethyl)-",45.0,4.230939992118686,3.796822333752778,C,False,True,CA2959434C,calculated
+27,Matched 50,5338463,Geranial propylene glycol acetal,2316.0,3.7589824260726346,3.421352444566108,E,False,False,US8333957B2,mention
+28,Top 50,520296,delta-TETRADECALACTONE,25.0,4.249627098808913,3.7607793047833367,E,False,False,,not identified
+28,Matched 50,8205,Dodecyl acetate,1786.0,3.8683450515231295,3.5769165055132763,C,False,True,CA2959434C | 10.1002/ps.867,calculated
+29,Top 50,522514,"2,6,6-Trimethyl-2-vinyltetrahydropyran",16.0,4.26239859160354,3.802497055539449,E,False,False,,not identified
+29,Matched 50,27866,Rose oxide,2289.0,3.783160454597683,3.432058182271085,A,True,False,10.1016/j.cub.2020.04.086 | US11504443B2 | WO2006088878A1 | US8333957B2,Pfister inhibition
+30,Top 50,929262,(+)-Sclareolide,19.0,4.250849773311823,3.7227576170253456,E,False,False,,not identified
+30,Matched 50,108314,"Bicyclo[2.2.1]heptan-2-ol, 1,3,3-trimethyl-, 2-benzoate",1335.0,3.8982183372442014,3.616138285680558,E,False,False,,not identified
+31,Top 50,1796220,Longifolene,50.0,4.215257344812026,3.736125358707878,D,False,False,10.7717/peerj.20124,article
+31,Matched 50,15560276,(-)-alpha-Gurjunene,1574.0,3.877691455080133,3.481340971278474,C,False,True,CA2959434C,calculated
+32,Top 50,5352626,Jasmine lactone,21.5,4.250181071440433,3.762494224023885,E,False,False,US8333957B2,mention
+32,Matched 50,67151258,"3-Hexenoic acid, cyclopropylmethyl ester",1663.0,3.870809102697408,3.5709559285626487,E,False,False,,not identified
+33,Top 50,6436339,"Oxacyclohexadecen-2-one, (13E)-",10.0,4.27068689441131,3.7725861600736574,E,False,False,,not identified
+33,Matched 50,5752319,"(E)-6,10-Dimethylundeca-5,9-dien-2-yl acetate",2193.0,3.816949037788933,3.5132356552924326,C,False,True,CA2959434C,calculated
+34,Top 50,6438319,8-Decen-5-olide,17.0,4.259946040863527,3.779254437352916,C,False,True,CA2959434C,calculated
+34,Matched 50,86015,"Propanoic acid, 2-methyl-, 2,4-hexadien-1-yl ester",1569.0,3.8782191739687137,3.5997017950952905,E,False,False,,not identified
+35,Top 50,6515677,Omega-6-Hexadecenlactone,10.0,4.27068689441131,3.7725861600736574,E,False,False,,not identified
+35,Matched 50,564550,Linalyl hexanoate,2151.0,3.824557378683162,3.5448808343035987,E,False,False,,not identified
+36,Top 50,6537739,"Oxacyclohexadec-13-en-2-one, (13Z)-",10.0,4.27068689441131,3.7725861600736574,E,False,False,,not identified
+36,Matched 50,76722,"6,10-Dimethylundeca-5,9-dien-2-yl acetate",2193.0,3.816949037788933,3.5132356552924326,E,False,False,,not identified
+37,Top 50,9856149,"Oxacyclohexadecen-2-one, (12E)-",10.0,4.27068689441131,3.7725861600736574,E,False,False,,not identified
+37,Matched 50,43046,p-Cresyl octanoate,2152.0,3.824483282051827,3.581186329018462,E,False,False,,not identified
+38,Top 50,10857465,(-)-Ambroxide,4.5,4.281330025898761,3.771600757063026,C,False,True,CA2959434C | 10.1038/s42003-025-08229-y | 10.1016/j.cub.2020.04.086,calculated
+38,Matched 50,109193,"1-(2,3,8,8-Tetramethyl-1,2,3,5,6,7,8,8a-octahydronaphthalen-2-yl)ethanone",2137.0,3.8255569167285786,3.4160764211774324,E,False,False,WO2022259864A1,mention
+39,Top 50,11608392,"Oxacyclohexadecen-2-one, (12Z)-",10.0,4.27068689441131,3.7725861600736574,E,False,False,,not identified
+39,Matched 50,111440,Citronellyl isovalerate,1980.0,3.849917079286952,3.563016200248143,E,False,False,,not identified
+40,Top 50,12284886,Benzyl tetrahydropyran,28.0,4.248842593216009,3.782694172487902,B,False,False,WO2019130207A1,patent sensory
+40,Matched 50,15640306,"2H-Pyran, tetrahydro-4-methyl-2-phenyl-, (2R,4R)-rel-",1309.0,3.903820603652689,3.5498792488723896,E,False,False,,not identified
+41,Top 50,12410118,Oxacyclohexadecenone,49.0,4.220677389231278,3.758087048617587,E,False,False,,not identified
+41,Matched 50,3085812,Myaldyl acetate,1376.0,3.893038044069601,3.595344226447841,E,False,False,,not identified
+42,Top 50,53432304,Oxacycloheptadec-11-en-2-one,10.0,4.27068689441131,3.7725861600736574,E,False,False,,not identified
+42,Matched 50,10038462,"Spiro(5.5)undec-8-en-1-ol, 2,2,9,11-tetramethyl-, 1-acetate",2335.5,3.7509885230105104,3.4090942032056084,E,False,False,,not identified
+43,Top 50,53750858,Cyclohexadecen-1-one,44.0,4.233159974292127,3.698641183133661,E,False,False,,not identified
+43,Matched 50,119832,"Methyl 2,6,10-trimethylcyclododeca-2,5,9-trien-1-yl ketone",2057.0,3.837580115335783,3.531720205486105,C,False,True,CA2959434C,calculated
+44,Top 50,57483301,"5-Methyl-1-(2,2,3-trimethylcyclopent-3-en-1-yl)-6-oxabicyclo[3.2.1]octane",3.0,4.29200243915615,3.717324784834925,C,False,True,CA2959434C,calculated
+44,Matched 50,44152188,Moxalone,2028.0,3.842856811312777,3.3825608277963832,E,False,False,,not identified
+45,Top 50,68443944,"2H-Pyran, 3-heptyltetrahydro-",46.0,4.23063703165275,3.791148223752549,E,False,False,,not identified
+45,Matched 50,8163,2-Undecanone,1786.0,3.8683450515231295,3.5769165055132763,C,False,True,CA2959434C | US8333957B2,calculated
+46,Top 50,132165004,"2-(3,3-Dimethyl-1-cyclohexen-1-yl)-2,5,5-trimethyl-1,3-dioxane",1.0,4.309370661309552,3.8506823574306033,E,False,False,,not identified
+46,Matched 50,15552386,Pentamethyl octahydroindenodioxane,2425.0,3.6509495830121352,3.143777911506931,C,False,True,CA2959434C,calculated
+47,Top 50,165360117,"(4aS,5R,6Z,8S,8aS)-6-Ethylideneoctahydro-2H-5,8-methanochromene",39.5,4.238785259557569,3.782746322498157,E,False,False,,not identified
+47,Matched 50,1712087,"Rose oxide, cis-(-)-",2289.0,3.783160454597683,3.432058182271085,E,False,False,10.1016/j.cub.2020.04.086,related structure
+48,Top 50,165360120,"(4aS,5S,7E,8R,8aS)-7-Ethylideneoctahydro-2H-5,8-methanochromene",37.0,4.239846758859038,3.783754791827469,E,False,False,,not identified
+48,Matched 50,6432154,"Rose oxide, cis-(+)-",2289.0,3.783160454597683,3.432058182271085,E,False,False,10.1016/j.cub.2020.04.086,related structure
+49,Top 50,165360121,"(4aR,5S,7E,8S,8aS)-7-Ethylideneoctahydro-2H-5,8-methanochromene",37.0,4.239846758859038,3.783754791827469,E,False,False,,not identified
+49,Matched 50,162481,"1,4-Methanonaphthalen-6(2H)-one, octahydro-7-methyl-",1993.0,3.8456507426904105,3.4366467147863053,C,False,True,CA2959434C | US11197809B2 | 10.1016/j.cub.2020.04.086,calculated
+50,Top 50,165360122,"(4aS,5S,7Z,8S,8aR)-7-Ethylideneoctahydro-2H-5,8-methanochromene",37.0,4.239846758859038,3.783754791827469,E,False,False,,not identified
+50,Matched 50,114530,"2H-Pyran, tetrahydro-4-methyl-2-(2-methylpropyl)-",1345.0,3.897057907510706,3.488299723034284,E,False,False,,not identified

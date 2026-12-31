@@ -1,4 +1,28 @@
-# Receptor-Aware Machine Learning for Virtual Screening of Broad-Spectrum Antagonists against Indole-Responsive Olfactory Receptors
+# Receptor-Aware Machine Learning for Predicting Olfactory Receptor Antagonism and Prioritizing Fragrance Compounds for Indole Odor Control
+
+## Revised manuscript
+
+Use [revision/](revision/) for Figures 1–5 and Supplementary Tables S1–S5. The patent audit includes 50 measurements on 12 compounds and 10 mouse receptors. The fixed fingerprint + AAC gradient boosting model gives pooled RMSE 0.362 for held-out receptors and 0.447 for held-out compounds. Screening ranks prioritize experiments. Literature and patent annotations provide context only.
+
+From the repository root:
+
+```bash
+conda env create -f environment.yml
+conda activate odorblock
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
+python revision/validate.py 4
+python revision/screen.py 4
+python revision/check.py
+```
+
+[Reproduction details](revision/README.md) include the optional workbook comparison, full permutation refits, expected results and panel scripts. New results go to `revision/generated/`.
+
+## Original submission (37 measurements)
+
+The original `src/`, `results/`, `figures/` and `QC_REPORT.md` describe the [initial submission](https://github.com/BioRegDS/IndoleBlocker/tree/7b0a8bd87a06c4620f320b1ee350ff295417bef3). The revision reuses the original receptor sequences and standardized screening library. Use the commands above for the revised analysis.
+
+<details>
+<summary>Archived instructions and results for the original submission</summary>
 
 <!-- Add the graphical abstract here when ready:
 <p align="center">
@@ -119,6 +143,8 @@ The antagonist activity dataset was curated from two publicly available patent p
 The fragrance compound library was obtained from PubChem using compound records associated with the International Fragrance Association (IFRA) and subsequently standardized using RDKit.
 
 The repository provides the analysis scripts, processed datasets, and computational results required to reproduce the study, subject to applicable data redistribution terms. Original source materials remain subject to the terms of their respective providers.
+
+</details>
 
 ## Author
 
