@@ -1,150 +1,67 @@
 # Receptor-Aware Machine Learning for Predicting Olfactory Receptor Antagonism and Prioritizing Fragrance Compounds for Indole Odor Control
 
-## Revised manuscript
+This repository contains the data, analysis code and figure scripts for our study of indole-responsive mouse olfactory receptors. The primary analysis uses 50 measurements from 12 compounds and 10 receptors. Screening ranks prioritize compounds for experimental testing. Predicted potency alone does not establish broad-spectrum inhibition.
 
-Use [revision/](revision/) for Figures 1–5 and Supplementary Tables S1–S5. The patent audit includes 50 measurements on 12 compounds and 10 mouse receptors. The fixed fingerprint + AAC gradient boosting model gives pooled RMSE 0.362 for held-out receptors and 0.447 for held-out compounds. Screening ranks prioritize experiments. Literature and patent annotations provide context only.
+## Reproduce the analysis
 
-From the repository root:
+Run from the repository root with Python 3.11. The commands below use the pinned Linux environment and four workers. Use 1 for serial execution.
 
 ```bash
 conda env create -f environment.yml
 conda activate odorblock
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
-python revision/validate.py 4
-python revision/screen.py 4
-python revision/check.py
+python src/validate.py 4
+python src/screen.py 4
+python src/check.py
 ```
 
-[Reproduction details](revision/README.md) include the optional workbook comparison, full permutation refits, expected results and panel scripts. New results go to `revision/generated/`.
-
-## Original submission (37 measurements)
-
-The original `src/`, `results/`, `figures/` and `QC_REPORT.md` describe the [initial submission](https://github.com/BioRegDS/IndoleBlocker/tree/7b0a8bd87a06c4620f320b1ee350ff295417bef3). The revision reuses the original receptor sequences and standardized screening library. Use the commands above for the revised analysis.
-
-<details>
-<summary>Archived instructions and results for the original submission</summary>
-
-<!-- Add the graphical abstract here when ready:
-<p align="center">
-  <img src="docs/graphical_abstract.png" width="500" alt="Graphical abstract">
-</p>
--->
-
-## Overview
-
-This repository provides research inputs, Python scripts, and analysis outputs for receptor-aware prediction of antagonism at indole-responsive mouse olfactory receptors and virtual screening of fragrance-related compounds.
-
-The study combines patent-derived antagonist IC50 data, receptor amino acid sequences, and molecular fingerprints. Regression models were compared using leave-one-receptor-out (LORO) cross-validation. The selected approach uses receptor amino acid composition (AAC), molecular fingerprints, and gradient boosting regression (GBR). Additional analyses assess receptor representation, permutation controls, feature interpretation, and receptor isoleucine composition.
-
-The trained model was applied to an IFRA/PubChem-derived compound library to prioritize candidates for broad-spectrum antagonism. Known fragrance-related antagonists were evaluated as positive controls, and literature/patent evidence for the top-ranked candidates was annotated manually.
-
-**Predictions and candidate rankings are computational findings, not experimental confirmation of antagonism.**
-
-## Paper
-
-- **Title:** Receptor-Aware Machine Learning for Virtual Screening of Broad-Spectrum Antagonists against Indole-Responsive Olfactory Receptors
-- **Journal:** To be updated upon publication
-- **DOI:** To be updated upon publication
-
-## Requirements
-
-The workflow uses Python 3.11, NumPy, pandas, SciPy, scikit-learn, RDKit, PyTorch, Transformers, Biopython, Matplotlib, requests, openpyxl, joblib, and tqdm. The principal versions are specified in `environment.yml`.
+The three commands write to [results/](results/). Run them in order. The supplied results are reference outputs and can be regenerated without downloading model weights. To check the tables against the supplementary workbook distributed with the paper, pass the path to the workbook:
 
 ```bash
-conda env create -f environment.yml
-conda activate odorblock
+python src/check.py /path/to/Supplementary_Tables.xlsx
 ```
 
-The environment specification successfully passed dependency resolution on Linux (`linux-64`). Installation and full execution in a newly created environment have not yet been independently tested. Receptor embedding experiments use the pretrained ESM-2 model `facebook/esm2_t6_8M_UR50D`; its weights must be available or downloaded where applicable.
+## Inputs
 
-## Usage
+- `data/dataset.csv` transcribes S1 (WO2019101821A2, Tables 22–23). Of 170 pairs, 81 dashes are unresolved and 39 numerical measurements were excluded. No missing response is imputed. The 50 included measurements use pIC50 = 6 − log10(IC50 in µM). Preserve row order and numeric precision when reading the CSV.
+- `data/receptors.csv` gives the ten receptor sequences and RefSeq identifiers. AAC is the fraction of each residue in the full sequence. `data/esm2.npy` contains one 320-dimensional vector per receptor in lexicographic order. The vectors were obtained from `facebook/esm2_t6_8M_UR50D` in evaluation mode by taking the mean of the final hidden states across residues, excluding special tokens. To compare the vectors with a fresh CPU calculation, run `python src/check_embeddings.py` (requires cached weights or network access). Small floating-point differences are possible. The analysis always loads the supplied vectors.
+- `data/ifra/ifra_pubchem_raw.csv` contains 2,514 IFRA-derived PubChem records. RDKit fragment selection, normalization and deduplication yield 2,500 structures. We exclude 41 exact matches to the wider patent collection (`data/patent_structures.csv`) and five additional connectivity or fingerprint matches to the training set. The screening set has 2,454 compounds. The structure list is used for exclusion only.
+- The input files under `src/figures/` support independent panel rendering. The manual literature and patent annotations in `src/figures/figure5/annotations.csv` are held fixed when recomputing the matched pairs and statistics.
 
-Run commands from the repository root with the `odorblock` conda environment active. The workflow is organized by stage; **it is not a single automated end-to-end command**. Inspect individual script options with `python path/to/script.py --help` and specify input and output paths as appropriate.
+## Analysis and outputs
 
-### 1. Dataset preparation
+1. `python src/validate.py 4` fits the 16 primary LORO models, baselines, grouped holdouts, structural sensitivity sets and maximum-inhibition analyses. See `results/metrics.csv` and `predictions.csv`. C = fingerprints, ID = fingerprints plus receptor identity, A = fingerprints plus AAC, E = fingerprints plus ESM-2, R = AAC alone. B0.5 etc. indicate Butina similarity thresholds. Model selection and evaluation share folds. Intervals use 2,000 grouped bootstrap replicates.
+2. `python src/screen.py 4` refits the fixed A_GBR model, checks the 24,540 primary predictions, and computes midranks, similarity, 12 compound deletions and 200 compound bootstrap samples in `results/screen.csv`.
+3. `python src/check.py` runs all panel checks and creates `results/holdouts.csv`, `isoleucine.csv` and `pairs.csv`. The workbook comparison is optional and read-only.
 
-`src/01_dataset/` validates the curated patent-derived activity dataset and extracts the indole IC50 subset. The source dataset contains 113 curated observations; the indole subset comprises 37 antagonist–receptor observations involving nine antagonists and ten mouse olfactory receptors.
+| Measurements | Omitted patent rows | LORO RMSE | LOCO RMSE | Primary top 50 retained |
+|---:|---|---:|---:|---:|
+| 50 | None | 0.362 | 0.447 | 50 |
+| 41 | 1 (trans racemate) | 0.356 | 0.397 | 10 |
+| 47 | 4 (provisional amyl phenylacetate structure) | 0.397 | 0.480 | 41 |
+| 38 | 1 and 4 | 0.367 | 0.433 | 4 |
+
+The default check repeats selection over all 16 models using the saved 1,000 sets of permutation RMSEs. Four meet or exceed the observed improvement (P = 5/1001). For a full refit, run `python src/validate.py 4 --permutations`. This separate, computationally expensive step jointly permutes AAC and ESM-2 assignments with seed 42 and checks all eight sequence-dependent scores per permutation. The eight sequence-independent scores remain fixed.
+
+## Figures
+
+The [composites](figures/) show the outputs of the plotting scripts. Each panel folder has a README and independent panel scripts. For example, `python src/figures/figure4/Figure4D.py --formats svg --outdir figures` draws panel 4D. To render the five composites from the frozen plotting inputs:
 
 ```bash
-python src/01_dataset/01_validate_prepare_dataset.py \
-  --input data/Supplementary_Table_S1_curated_patent_OR_antagonist_dataset.csv \
-  --outdir results/dataset
+for i in 1 2 3 4 5; do
+  python src/figures/figure$i/Figure$i.py --formats png --outdir figures
+done
 ```
 
-### 2. Model validation
+- [Figure 1](src/figures/figure1/) — measurements and patent row labels.
+- [Figure 2](src/figures/figure2/) — internal comparison and permutation test.
+- [Figure 3](src/figures/figure3/) — receptor exclusions precede compound centering. BH adjustment covers 20 amino acids. The isoleucine association is exploratory.
+- [Figure 4](src/figures/figure4/) — 13 entries including boundary ties. Mean and median rank tests give P = 0.0181 and 0.0555. The top-40% analysis was post hoc.
+- [Figure 5](src/figures/figure5/) — contextual Grades A–C occur in 19/50 versus 20/50 matched compounds (exact McNemar P = 1.00). Predicted potency does not establish maximum inhibition.
 
-`src/02_model_validation/` contains LORO model comparison, sequence-representation controls, and AAC permutation testing:
+## Sources
 
-- `01_train_indole_loro_pic50_modelselect.py`
-- `02_train_indole_loro_sequence_control.py`
-- `03_permutation_control_aac_loro_gbr.py`
-
-The selected AAC + GBR model achieved an LORO RMSE of approximately 0.351 pIC50 units in the reported model comparison. Because model selection and performance estimation used the same LORO framework, this estimate is **not** performance on an independent external test set.
-
-For ESM-2 comparisons, supply the receptor-sequence input and, when appropriate, `--embedding_cache`, `--esm_model`, and `--device`. The exact commands and outputs used in the reproduction checks should be documented in `QC_REPORT.md`.
-
-### 3. Interpretation
-
-`src/03_interpretability/` provides AAC importance and ablation analyses, and receptor isoleucine-response analyses:
-
-- `01_analyze_indole_aac_interpretability.py`
-- `02_analyze_isoleucine_response_phenotype.py`
-
-### 4. Virtual screening
-
-`src/04_virtual_screening/` contains:
-
-- `01_download_ifra_pubchem_library.py` — retrieve IFRA/PubChem source records
-- `02_prepare_ifra_screening_library.py` — standardize compounds and remove overlaps
-- `03_virtual_screen_ifra_indole_aac_gbr.py` — generate receptor-level predictions and rankings
-- `04_analyze_positive_control_enrichment.py` — assess known positive-control ranks
-
-The workflow retrieved 2,514 records, standardized these to 2,500 unique compounds, and excluded 41 compounds overlapping with the full curated patent dataset, leaving 2,459 ranked candidates. Predictions were generated for 2,500 compounds across ten receptors (25,000 compound–receptor predictions) before ranking exclusions.
-
-To reproduce the original positive-control enrichment settings, **explicitly** use 100,000 permutations, seed 42, and the original thresholds:
-
-```bash
-python src/04_virtual_screening/04_analyze_positive_control_enrichment.py \
-  --result_dir results/virtual_screening/predictions \
-  --n_permutations 100000 \
-  --seed 42 \
-  --top_percentages 10,20,30,40,50 \
-  --outdir results/virtual_screening/positive_control_enrichment
-```
-
-The enrichment p-values are threshold-specific and have not been adjusted for multiple threshold comparisons. Check the actual screening result directory before executing this example.
-
-### 5. External evidence annotation
-
-`src/05_external_validation/01_update_top50_external_evidence_annotation.py` merges the current Top 50 candidate ranking with **previously manually curated** literature and patent evidence. The script does not search the literature, assess patents, or assign evidence grades. Evidence annotations are not independent experimental validation of predicted activity.
-
-### 6. Figures
-
-`src/figures/` contains scripts for computational panels and figure assembly. For example:
-
-```bash
-python src/figures/plot_figure5.py \
-  --input results/external_validation/ifra_top50_external_evidence_annotation_latest.csv \
-  --outdir figures/figure5
-```
-
-Figure 1A and Figure 4A were manually prepared in PowerPoint and are not regenerated by the Python scripts. Other panels were checked in the reproduction QC; minor rendering differences can arise from the plotting environment.
-
-## Reproducibility
-
-The packaged analysis scripts were run against the available research inputs, and regenerated tables were compared with the original analysis outputs in the working research environment. Checks covered dataset preparation, model comparisons, sequence controls, AAC permutations, interpretation, library preparation, virtual screening, positive-control enrichment, and external-annotation integration. The checked numerical tables matched the reference outputs. The Top 50 annotation table reproduced all 50 compounds and all 42 columns.
-
-These checks establish agreement in the tested environment, **not** independent experimental validation, verification of every literature/patent assertion, or guaranteed cross-platform reproducibility. See `QC_REPORT.md` for the detailed QC record.
-
-## DataAvailability
-
-The antagonist activity dataset was curated from two publicly available patent publications (WO2019101821A2 and WO2019008089A1). Experimental activity data, compound structures, and receptor information were extracted and organized into a machine-readable dataset with assistance from ChatGPT. Source patent identifiers and locations are retained to ensure traceability.
-
-The fragrance compound library was obtained from PubChem using compound records associated with the International Fragrance Association (IFRA) and subsequently standardized using RDKit.
-
-The repository provides the analysis scripts, processed datasets, and computational results required to reproduce the study, subject to applicable data redistribution terms. Original source materials remain subject to the terms of their respective providers.
-
-</details>
+The indole activity data are from [WO2019101821A2](https://patents.google.com/patent/WO2019101821A2/en). The wider structure collection also uses [WO2019008089A1](https://patents.google.com/patent/WO2019008089A1/en). Patent curation used ChatGPT assistance. Original source materials remain subject to the terms of their providers.
 
 ## Author
 
